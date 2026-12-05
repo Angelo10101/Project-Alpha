@@ -1,9 +1,9 @@
 extends Node
 
 var _active_rays: Array[Node2D] = []
-var _bursts: Dictionary = {}  # NEW burst_id -> Array of rays
-var _burst_centroids: Dictionary = {}  # NEW burst_id -> PackedVector2Array
-var _next_burst_id := 0  # NEW
+var _bursts: Dictionary = {}
+var _burst_centroids: Dictionary = {}
+var _next_burst_id := 0
 var last_centroids: PackedVector2Array = PackedVector2Array()
 
 @export var k: int = 10
@@ -28,21 +28,21 @@ func _process(_delta: float) -> void:
 	_marker.centroids = last_centroids
 	_marker.queue_redraw()
 
-func new_burst_id() -> int:  # NEW
+func new_burst_id() -> int:
 	_next_burst_id += 1
 	return _next_burst_id
 
 func register_ray(ray: Node2D) -> void:
 	if not _active_rays.has(ray):
 		_active_rays.append(ray)
-		if ray.burst_id >= 0:  # NEW
+		if ray.burst_id >= 0:
 			if not _bursts.has(ray.burst_id):
 				_bursts[ray.burst_id] = []
 			_bursts[ray.burst_id].append(ray)
 
 func unregister_ray(ray: Node2D) -> void:
 	_active_rays.erase(ray)
-	var id = ray.burst_id  # NEW
+	var id = ray.burst_id
 	if _bursts.has(id):
 		_bursts[id].erase(ray)
 		if _bursts[id].is_empty():
@@ -56,7 +56,7 @@ func get_ray_positions() -> PackedVector2Array:
 		ray_positions[i] = _active_rays[i].global_position
 	return ray_positions
 
-func get_burst_ray_positions(burst_id: int) -> PackedVector2Array:  # NEW
+func get_burst_ray_positions(burst_id: int) -> PackedVector2Array:
 	var rays: Array = _bursts.get(burst_id, [])
 	var ray_positions := PackedVector2Array()
 	ray_positions.resize(rays.size())

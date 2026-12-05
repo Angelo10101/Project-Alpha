@@ -1,7 +1,7 @@
 extends Node2D
 
-@export var speed: float = 500.0
-@export var max_distance: float = 10000.0
+@export var speed: float = 300.0
+@export var max_distance: float = 3000.0
 @export var collision_mask: int = 1
 
 var distance_travelled := 0.0

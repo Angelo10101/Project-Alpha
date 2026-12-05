@@ -4,26 +4,34 @@
 [ext_resource type="PackedScene" uid="uid://udujyrbw2usy" path="res://scenes/ray.tscn" id="3_j6w7d"]
 
 [sub_resource type="RectangleShape2D" id="Shape_h"]
-size = Vector2(1040, 39)
+size = Vector2(879, 39)
 
 [sub_resource type="RectangleShape2D" id="Shape_v"]
 size = Vector2(33, 600)
 
 [node name="TestLevel" type="Node2D" unique_id=191591246]
+position = Vector2(296, 162)
+scale = Vector2(1, 0.97428155)
 
 [node name="Player" parent="." unique_id=697376332 instance=ExtResource("1_player")]
-position = Vector2(500, 300)
+position = Vector2(119, 641)
 ray_scene = ExtResource("3_j6w7d")
 ray_count = 500
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1231573870]
+position = Vector2(418, -340.26556)
+zoom = Vector2(0.5, 0.5)
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
 
 [node name="Room" type="StaticBody2D" parent="." unique_id=2006821436]
 
 [node name="Top" type="CollisionShape2D" parent="Room" unique_id=2063402573]
-position = Vector2(500, -0.5)
+position = Vector2(596, -4)
 shape = SubResource("Shape_h")
 
 [node name="Bottom" type="CollisionShape2D" parent="Room" unique_id=1880709204]
-position = Vector2(500, 610)
+position = Vector2(740, 614)
 shape = SubResource("Shape_h")
 
 [node name="Left" type="CollisionShape2D" parent="Room" unique_id=2023660697]
@@ -35,17 +43,17 @@ position = Vector2(1010, 300)
 shape = SubResource("Shape_v")
 
 [node name="TopVis" type="ColorRect" parent="Room" unique_id=1657772384]
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 1020.0
-offset_bottom = 19.0
+offset_left = 159.0
+offset_top = -19.0
+offset_right = 1199.0
+offset_bottom = 20.0
 color = Color(1, 0.157, 1, 1)
 
 [node name="BottomVis" type="ColorRect" parent="Room" unique_id=1586925349]
-offset_left = -20.0
-offset_top = 591.0
-offset_right = 1020.0
-offset_bottom = 620.0
+offset_left = 308.0
+offset_top = 600.0
+offset_right = 1022.0
+offset_bottom = 629.0
 color = Color(1, 0.157, 1, 1)
 
 [node name="LeftVis" type="ColorRect" parent="Room" unique_id=583668257]
