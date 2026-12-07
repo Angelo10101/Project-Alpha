@@ -31,6 +31,7 @@ func _unhandled_input(event):
 		spawn_ray_burst()
 
 func _ready() -> void:
+	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	_player_sprite.animation_finished.connect(_on_animation_finished)
 
 func _physics_process(_delta: float) -> void:

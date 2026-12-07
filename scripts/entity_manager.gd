@@ -9,6 +9,8 @@ var last_centroids: PackedVector2Array = PackedVector2Array()
 @export var k: int = 10
 @export var recompute_interval: int = 10  # frames between k-means runs
 
+@export var mob_scene: PackedScene = preload("res://scenes/basic_stump_ml_mob.tscn")
+
 var _frame_count := 0
 
 func _process(_delta: float) -> void:
@@ -27,6 +29,11 @@ func _process(_delta: float) -> void:
 
 	_marker.centroids = last_centroids
 	_marker.queue_redraw()
+
+func spawn_mob(pos: Vector2) -> void:
+	var mob := mob_scene.instantiate()
+	mob.global_position = pos
+	get_tree().current_scene.add_child(mob)
 
 func new_burst_id() -> int:
 	_next_burst_id += 1
@@ -70,6 +77,7 @@ func _ready() -> void:
 	_marker = Node2D.new()
 	_marker.set_script(preload("res://scripts/centroid_marker.gd"))
 	add_child(_marker)
+	spawn_mob(Vector2(200, 100))
 
 func k_means_rays(ray_positions: PackedVector2Array, k: int, centroids: PackedVector2Array = PackedVector2Array(), iterations: int = 10) -> PackedVector2Array:
 	if centroids.is_empty():

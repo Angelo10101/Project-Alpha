@@ -6,6 +6,9 @@ extends CharacterBody2D
 
 var _cooldown_timer: float = 0.0
 
+func _ready() -> void:
+	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+
 func _physics_process(delta: float) -> void:
 	_cooldown_timer = max(0.0, _cooldown_timer - delta)
 
@@ -25,9 +28,9 @@ func _shoot() -> void:
 	if bullet_scene == null:
 		return
 	var bullet = bullet_scene.instantiate()
-	bullet.global_position = global_position
 	bullet.direction = (get_player_position() - global_position).normalized()
 	get_tree().current_scene.add_child(bullet)
+	bullet.global_position = global_position
 
 func get_player_position() -> Vector2:
 	var player = get_tree().get_first_node_in_group("player")
