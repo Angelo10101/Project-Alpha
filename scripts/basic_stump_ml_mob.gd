@@ -7,6 +7,7 @@ extends CharacterBody2D
 var _cooldown_timer: float = 0.0
 
 func _ready() -> void:
+	#set motion mode otherwise mob is assumed to be moving platform
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 
 func _physics_process(delta: float) -> void:

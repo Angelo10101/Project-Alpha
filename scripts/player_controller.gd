@@ -16,6 +16,13 @@ var health: float = MAX_HEALTH
 @export var ray_count: int = 12
 @export var burst_k: int = 10
 
+func take_damage(amount: float) -> void:
+	health = max(0.0, health-amount)
+	EntityManager.player_health_changed.emit(health, MAX_HEALTH)
+	if health <= 0.0:
+		EntityManager.player_died.emit()
+		_death()
+
 func spawn_ray_burst() -> void:
 	var burst_id := EntityManager.new_burst_id()
 	for i in range(ray_count):
@@ -31,8 +38,15 @@ func _unhandled_input(event):
 		spawn_ray_burst()
 
 func _ready() -> void:
+	#set motion mode otherwise player is assumed to be moving platform
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	EntityManager.player_health_changed.connect(_on_health_changed)
 	_player_sprite.animation_finished.connect(_on_animation_finished)
+
+#progress bar for player health
+func _on_health_changed(current: float, maximum: float) -> void:
+	$ProgressBar.max_value = maximum
+	$ProgressBar.value = current
 
 func _physics_process(_delta: float) -> void:
 	if _state == State.ATTACK:

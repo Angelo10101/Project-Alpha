@@ -1,5 +1,8 @@
 extends Node
 
+signal player_health_changed(current: float, maximum: float)
+signal player_died
+
 var _active_rays: Array[Node2D] = []
 var _bursts: Dictionary = {}
 var _burst_centroids: Dictionary = {}
