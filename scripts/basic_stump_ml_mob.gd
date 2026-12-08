@@ -4,6 +4,10 @@ extends CharacterBody2D
 @export var bullet_scene: PackedScene
 @export var fire_cooldown: float = 0.5
 
+@export var ray_count: int = 12
+
+@export var ray_scene: PackedScene = preload("res://scenes/ray.tscn")
+
 var _cooldown_timer: float = 0.0
 
 func _ready() -> void:
@@ -30,6 +34,7 @@ func _shoot() -> void:
 		return
 	var bullet = bullet_scene.instantiate()
 	bullet.direction = (get_player_position() - global_position).normalized()
+	bullet.target = "player"
 	get_tree().current_scene.add_child(bullet)
 	bullet.global_position = global_position
 

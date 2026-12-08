@@ -40,13 +40,7 @@ func _unhandled_input(event):
 func _ready() -> void:
 	#set motion mode otherwise player is assumed to be moving platform
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
-	EntityManager.player_health_changed.connect(_on_health_changed)
 	_player_sprite.animation_finished.connect(_on_animation_finished)
-
-#progress bar for player health
-func _on_health_changed(current: float, maximum: float) -> void:
-	$ProgressBar.max_value = maximum
-	$ProgressBar.value = current
 
 func _physics_process(_delta: float) -> void:
 	if _state == State.ATTACK:

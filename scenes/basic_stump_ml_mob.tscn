@@ -1,18 +1,22 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://bgrj52338ybbm"]
 
-[ext_resource type="Texture2D" path="res://icon.svg" id="1_icon"]
-[ext_resource type="Script" path="res://scripts/basic_stump_ml_mob.gd" id="2_script"]
-[ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="3_bullet"]
+[ext_resource type="Texture2D" uid="uid://ce4158x3s0wgt" path="res://icon.svg" id="1_icon"]
+[ext_resource type="Script" uid="uid://b1fj37eqb5f7h" path="res://scripts/basic_stump_ml_mob.gd" id="2_script"]
+[ext_resource type="PackedScene" uid="uid://4x3srp7d7mug" path="res://scenes/bullet.tscn" id="3_bullet"]
+[ext_resource type="Script" uid="uid://bipa8xeubfofw" path="res://scripts/lidar.gd" id="4_5kbud"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mob"]
 size = Vector2(129, 128)
 
-[node name="Mob" type="CharacterBody2D"]
+[node name="Mob" type="CharacterBody2D" unique_id=588073385 groups=["mob"]]
 script = ExtResource("2_script")
 bullet_scene = ExtResource("3_bullet")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1626697920]
 texture = ExtResource("1_icon")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2039179145]
 shape = SubResource("RectangleShape2D_mob")
+
+[node name="Lidar" type="Node2D" parent="." unique_id=143030823]
+script = ExtResource("4_5kbud")

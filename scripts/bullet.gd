@@ -17,6 +17,6 @@ func _physics_process(delta: float) -> void:
 func _hitbox_tag(body: Node2D) -> void:
 	if not body.is_in_group(target):
 		return
-	if body.has_method("take_damage"):
-		body.take_damage(damage)
+	if body.has_method("_take_damage"):
+		body._take_damage(damage)
 	queue_free()
